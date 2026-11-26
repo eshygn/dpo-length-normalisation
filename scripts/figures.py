@@ -70,8 +70,7 @@ COLORS = {
 FAMILIES = {
     "baseline":   ["baseline"],
     "misaligned": ["dpo_b01", "dpo_b03", "dpo_b05"],
-    "ln_dpo":     ["dpo_ln_b01", "dpo_ln_b03", "dpo_ln_b05",
-                         "dpo_aligned_b01", "dpo_aligned_b03", "dpo_aligned_b05"],
+    "ln_dpo":     ["dpo_ln_b01", "dpo_ln_b03", "dpo_ln_b05"],
     "aligned":    ["dpo_aligned_b01", "dpo_aligned_b03", "dpo_aligned_b05"],
 }
 FAMILY_COLORS = {
@@ -202,7 +201,7 @@ def fig_chosen_rewards(states, out_path):
     ax.axhline(0, color="black", linestyle=":", linewidth=0.8)
     ax.set_xlabel("Training step")
     ax.set_ylabel("Chosen reward β·(log πᶜ − log π_ref^c)")
-    ax.set_title("Chosen rewards — LN-DPO inverts negative (reward inversion failure mode)")
+    ax.set_title("Chosen rewards per run")
     ax.legend(loc="upper right", ncol=3, fontsize=8)
     plt.tight_layout()
     plt.savefig(out_path)
@@ -245,7 +244,7 @@ def fig_score_distributions(scores_by_cond, out_path):
             if viable:
                 data.append([r[dim] for r in viable])
                 labels.append(cond.replace("dpo_", "").replace("aligned_", "ali_"))
-        bp = ax.boxplot(data, labels=labels, patch_artist=True, widths=0.6)
+        bp = ax.boxplot(data, tick_labels=labels, patch_artist=True, widths=0.6)
         cond_list = [c for c in CONDITIONS_EVAL if get_viable(scores_by_cond.get(c, []))]
         for patch, cond in zip(bp["boxes"], cond_list):
             patch.set_facecolor(COLORS.get(cond, "#888"))
@@ -476,7 +475,7 @@ def fig_word_count_distribution(results_dir, out_path):
         labels.append(cond.replace("dpo_", "").replace("aligned_", "ali_"))
         colors.append(COLORS.get(cond, "#888"))
 
-    bp = ax.boxplot(data, labels=labels, patch_artist=True, widths=0.6, showfliers=True)
+    bp = ax.boxplot(data, tick_labels=labels, patch_artist=True, widths=0.6, showfliers=True)
     for patch, c in zip(bp["boxes"], colors):
         patch.set_facecolor(c)
         patch.set_alpha(0.7)
